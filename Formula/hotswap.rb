@@ -1,0 +1,55 @@
+# hotswap's Homebrew formula, which publish-homebrew.yml renders for each published release
+# and pushes to farhadzaidi/homebrew-tap as Formula/hotswap.rb. The workflow fills in the version
+# and the macOS archive's checksum from the release's SHA256SUMS. The archive holds the binary in
+# one top folder, which Homebrew steps into. It's for macOS only; Linux and Windows use the install
+# scripts or the archives.
+#
+# Homebrew installs the binary only. Setting hotswap up (the hooks in the apps' settings and the
+# background service) changes files in the home folder, which a formula can't do from Homebrew's
+# sandbox, so the caveats ask for `hotswap install`. It points the hooks and the service at the path
+# it was run by, Homebrew's bin/hotswap link, which keeps its path across upgrades. An upgrade still
+# leaves the old daemon running, so the caveats ask for `hotswap install` again after one.
+class Hotswap < Formula
+  desc "Run coding agents across several accounts and never get stopped by a usage limit"
+  homepage "https://farhadzaidi.github.io/hotswap/"
+  version "1.0.0"
+  license "GPL-3.0-or-later"
+
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
+  depends_on :macos
+
+  # One universal archive serves both kinds of Mac. Homebrew takes a url inside on_macos only
+  # per architecture, so it's named twice.
+  on_macos do
+    on_arm do
+      url "https://github.com/farhadzaidi/hotswap/releases/download/v#{version}/hotswap-#{version}-macos-universal.tar.gz"
+      sha256 "49e3b704d51c07b517e8cdc0e5d30b3d1be31840d636ce5b6195076ee6406389"
+    end
+    on_intel do
+      url "https://github.com/farhadzaidi/hotswap/releases/download/v#{version}/hotswap-#{version}-macos-universal.tar.gz"
+      sha256 "49e3b704d51c07b517e8cdc0e5d30b3d1be31840d636ce5b6195076ee6406389"
+    end
+  end
+
+  def install
+    bin.install "hotswap"
+  end
+
+  def caveats
+    <<~EOS
+      To set hotswap up, run:
+        hotswap install
+
+      Run it again after each `brew upgrade hotswap`, so the background
+      service restarts with the new version.
+    EOS
+  end
+
+  test do
+    assert_equal "hotswap #{version}\n", shell_output("#{bin}/hotswap --version")
+  end
+end
