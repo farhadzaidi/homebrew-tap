@@ -12,7 +12,7 @@
 class Hotswap < Formula
   desc "Run coding agents across several accounts and never get stopped by a usage limit"
   homepage "https://farhadzaidi.github.io/hotswap/"
-  version "1.0.0"
+  version "1.0.1"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -27,11 +27,11 @@ class Hotswap < Formula
   on_macos do
     on_arm do
       url "https://github.com/farhadzaidi/hotswap/releases/download/v#{version}/hotswap-#{version}-macos-universal.tar.gz"
-      sha256 "49e3b704d51c07b517e8cdc0e5d30b3d1be31840d636ce5b6195076ee6406389"
+      sha256 "226cb0c3fc06555f9ececa49b17bb8abe936b97b0d5b84944a23942b13247c77"
     end
     on_intel do
       url "https://github.com/farhadzaidi/hotswap/releases/download/v#{version}/hotswap-#{version}-macos-universal.tar.gz"
-      sha256 "49e3b704d51c07b517e8cdc0e5d30b3d1be31840d636ce5b6195076ee6406389"
+      sha256 "226cb0c3fc06555f9ececa49b17bb8abe936b97b0d5b84944a23942b13247c77"
     end
   end
 
