@@ -1,6 +1,6 @@
 cask "snappy" do
-  version "1.1.0"
-  sha256 "65a184947f0b4fc3422b01010b60868c2fd3aa02917fbb7f9b4d25ad008a9388"
+  version "1.1.1"
+  sha256 "54b7d49ccaed6f371dc731cd31c458b874d2f1bd5b2efbe1db2c2b7607d986b4"
 
   url "https://github.com/farhadzaidi/snappy/releases/download/v#{version}/Snappy-#{version}-macos-universal.dmg"
   name "Snappy"
